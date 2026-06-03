@@ -1,32 +1,64 @@
 package Org.Toets.Model;
 
+import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
 import java.util.Objects;
 
+@Entity
+@Table(name = "users")
 public class User {
-    private String Name;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "name")
+    @NotBlank(message = "Naam moet ingevuld worden")
+    private String name;
+
+    @Column(name = "sur_name")
+    @NotBlank
     private String surName;
+
+    @Column(name = "age")
+    @Min(value = 0, message = "Leeftijd mag niet lager als 0")
+    @Max(value = 100, message = "Leeftijd kan niet hoger als 100 zijn")
     private int age;
 
-    public User(String name, String surName, int age) {
-        this.Name = name;
-        this.surName = surName;
-        this.age = age;
+    public User(String name, String surname, int age) {
+        setName(name);
+        setAge(age);
+        setSurName(surname);
+    }
+
+    protected User() {
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public void setName(String name) {
-        Name = name;
+        this.name = name;
     }
 
-    public void setSurName(String surName) {
-        this.surName = surName;
+    public void setSurName(String surname) {
+        this.surName = surname;
     }
 
     public void setAge(int age) {
         this.age = age;
     }
 
+    public Long getId() {
+        return id;
+    }
+
     public String getName() {
-        return Name;
+        return name;
     }
 
     public String getSurName() {
@@ -38,23 +70,23 @@ public class User {
     }
 
 
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         User user = (User) o;
-        return age == user.age && Objects.equals(Name, user.Name) && Objects.equals(surName, user.surName);
+        return age == user.age && Objects.equals(name, user.name) && Objects.equals(surName, user.surName);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(Name, surName, age);
+        return Objects.hash(name, surName, age);
     }
 
     @Override
     public String toString() {
         return "User{" +
-                "Name='" + Name + '\'' +
+                "Id='" + id + '\'' +
+                "Name='" + name + '\'' +
                 ", surName='" + surName + '\'' +
                 ", age=" + age +
                 '}';

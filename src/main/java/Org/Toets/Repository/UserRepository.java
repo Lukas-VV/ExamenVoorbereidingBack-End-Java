@@ -2,31 +2,45 @@ package Org.Toets.Repository;
 
 
 import Org.Toets.Model.User;
-import Org.Toets.Service.UserService;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Repository
-public class UserRepository {
-    private UserService userService;
+public interface UserRepository extends JpaRepository<User, Long> {
 
-    private List<User> users;
+    List<User> findUserBySurName(String surName);
 
-    public UserRepository(){
-        users = new ArrayList<>(List.of(
-           new User("Lukas","Verbesselt",24),
-           new User("Chloé", "Babsa",23),
-           new User("Niels","Brem",22),
-           new User("Esme", "esme",23),
-           new User("Berm","Binici",12),
-           new User("Karl","Verbesselt",56),
-           new User("Nancy","Benne",55)
-        ));
-    }
+    List<User> findUserByAge(int age);
 
-    public List<User> getUsers(){
-        return users;
-    }
+//    private List<User> users;
+//
+//
+//    public List<User> getUsers(){
+//        return users;
+//    }
+//
+//    public List<User> getUserBySurName(String surName){
+//        List<User> result = new ArrayList<>();
+//
+//        for(User user : users){
+//            if(user.getSurName().equalsIgnoreCase(surName)){
+//                result.add(user);
+//            }
+//        }
+//        return result;
+//    }
+//
+//    public List<User> getUserByAge(int age){
+//        List<User> result = new ArrayList<>();
+//
+//        for(User user: users){
+//            if(user.getAge() == age){
+//                result.add(user);
+//            }
+//        }
+//        return result;
+//    } // if(getUserByAge(age).equals(age)){
 }
